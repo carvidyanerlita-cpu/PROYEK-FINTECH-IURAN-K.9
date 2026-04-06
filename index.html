@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>SISTEM FINTECH RT 05 RW 09</title>
+</head>
+<body>
+    <div id="login-overlay" class="login-wrapper">
+        <div class="login-card">
+            <h2>Sistem Fintech RT 05</h2>
+            <p>Silakan masuk untuk melanjutkan</p>
+            <div class="login-form">
+                <input type="text" id="login-nama" placeholder="Masukkan Nama Lengkap">
+                <input type="text" id="login-id" placeholder="Masukkan ID Unik (Contoh: ID-001)">
+                <button onclick="prosesLogin()" class="btn-primary" style="width: 100%; justify-content: center; margin-top: 10px;">Masuk</button>
+            </div>
+        </div>
+    </div>
+
+    <table class="layout" border="0" cellpadding="0" cellspacing="0" width="100%">
+        <tr>
+            <td class="sidebar" valign="top" width="250">
+                <header class="sidebar-header">
+                    <h3>RT 05 RW 09</h3>
+                </header>
+                <nav>
+                    <ul class="nav-menu">
+                        <li><a href="#" class="nav-link active" onclick="showPage('beranda')"> Beranda </a></li>
+                        <li><a href="#" class="nav-link" onclick="showPage('warga')"> Data Warga </a></li>
+                        <li><a href="#" class="nav-link" onclick="showPage('laporan')"> Laporan </a></li>
+                        <li><a href="#" class="nav-link" onclick="showPage('pengaturan')"> Pengaturan </a></li>
+                    </ul>
+                </nav>
+                <div class="sidebar-footer">
+                    <div class="credit-box">
+                        <p class="school-name">SMKS WIKRAMA BOGOR</p>
+                        <p class="class-info">PPLG X-2</p>
+                        <div class="group-badge">KELOMPOK 9</div>
+                    </div>
+                </div>
+            </td>
+
+            <td class="main" valign="top">
+                <main>
+                    <header class="page-header">
+                        <div>
+                            <h1>SISTEM FINTECH RT 05 RW 09 - IURAN</h1>
+                            <p>Kelola iuran warga Rukun Tetangga dengan mudah dan transparan</p>
+                            <div class="info-iuran-banner">
+                                <i class="fas fa-info-circle"></i>
+                                <p>WAJIB IURAN BULANAN: <span>Rp 50.000</span> / KK</p>
+                            </div>
+                        </div>
+                        <div class="date-badge">
+                            <i class="fas fa-calendar"></i>
+                            <p>Tanggal: <span id="tgl-sekarang">Memuat tanggal...</span></p>
+                        </div>
+                    </header>
+
+                    <div id="page-beranda" class="tab-content">
+                        <section>
+                            <h2 class="section-title">Ringkasan Keuangan</h2>
+                            <div class="stats-grid">
+                                <div class="card balance-card">
+                                    <div class="card-icon green"><i class="fas fa-wallet"></i></div>
+                                    <div>
+                                        <h3>Uang Kas Saat Ini</h3>
+                                        <p class="card-value" id="kas-total">Rp 0</p>
+                                    </div>
+                                </div>
+                                <div class="card">
+                                    <div class="card-icon blue"><i class="fas fa-users"></i></div>
+                                    <div>
+                                        <h3>Total KK Terdaftar</h3>
+                                        <p class="card-value" id="stat-kk">0</p>
+                                    </div>
+                                </div>
+                                <div class="card">
+                                    <div class="card-icon success"><i class="fas fa-check"></i></div>
+                                    <div>
+                                        <h3>Keluarga Lunas</h3>
+                                        <p class="card-value" id="stat-lunas">0</p>
+                                    </div>
+                                </div>
+                                <div class="card">
+                                    <div class="card-icon warning"><i class="fas fa-clock"></i></div>
+                                    <div>
+                                        <h3>Belum Lunas</h3>
+                                        <p class="card-value" id="stat-belum">0</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="table-bar">
+                            <div class="table-header-flex">
+                                <h2 class="section-title">Data Iuran Warga</h2>
+                                <button class="btn-primary" onclick="tambahDataIuran()"><i class="fas fa-plus"></i> Tambah Pembayaran</button>
+                            </div>
+                            <table class="table" border="0" cellpadding="8" cellspacing="0">
+                                <thead>
+                                    <tr>
+                                        <th>No. KK</th>
+                                        <th>Nama Kepala Keluarga</th>
+                                        <th>Bulan</th>
+                                        <th>Jumlah</th>
+                                        <th>Status</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbody-iuran"></tbody>
+                            </table>
+                        </section>
+                    </div>
+
+                    <div id="page-warga" class="tab-content" style="display:none;">
+                        <section class="table-bar">
+                            <div class="table-header-flex">
+                                <h2 class="section-title">Database Warga RT 05</h2>
+                                <button class="btn-primary" style="background:#2ecc71" onclick="tambahWargaBaru()"><i class="fas fa-user-plus"></i> Tambah Warga</button>
+                            </div>
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>ID Unik</th>
+                                        <th>No. KK</th>
+                                        <th>Nama Lengkap</th>
+                                        <th>Role</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbody-warga"></tbody>
+                            </table>
+                        </section>
+                    </div>
+
+                    <div id="page-laporan" class="tab-content" style="display:none;">
+                        <section class="table-bar">
+                            <h2 class="section-title">Laporan Pengeluaran Kas</h2>
+                            <div class="stats-grid">
+                                <div style="display:flex; gap:10px; margin-bottom:20px;">
+                                    <input type="text" id="ket-keluar" class="input-modern" placeholder="Untuk apa?">
+                                    <input type="number" id="jml-keluar" class="input-modern" placeholder="Jumlah (Rp)">
+                                    <button class="btn-primary" style="background:#e74c3c" onclick="catatKeluar()">Catat Pengeluaran</button>
+                                </div>
+                            </div>
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Tanggal</th>
+                                        <th>Keterangan</th>
+                                        <th>Jumlah Keluar</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbody-laporan-keluar"></tbody>
+                            </table>
+                        </section>
+                    </div>
+
+                    <div id="page-pengaturan" class="tab-content" style="display:none;">
+                        <section id="profile-content"></section>
+                    </div>
+                </main>
+
+                <footer class="footer">
+                    <p>&copy; 2026 SISTEM FINTECH RT 05 RW 09 - All rights reserved</p>
+                </footer>
+            </td>
+        </tr>
+    </table>
+    <script src="js/script.js"></script>
+</body>
+</html>
